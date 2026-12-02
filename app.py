@@ -779,7 +779,7 @@ def delete_account():
 
 # Owner-only control panel. The owner account was verified in the production DB:
 # user id 14, display name "ggshik владелец".
-OWNER_USER_ID = int(os.getenv('OWNER_USER_ID', '14'))
+OWNER_USER_ID = int(os.getenv('OWNER_USER_ID', '1'))
 
 def owner_required(fn):
     @wraps(fn)
