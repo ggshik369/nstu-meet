@@ -257,7 +257,7 @@ def get_user(user_id=None):
 @app.context_processor
 def inject_globals():
     user = get_user()
-    return {'current_user': user, 'is_premium': premium_active(user), 'is_owner': bool(user and user.id == int(os.getenv('OWNER_USER_ID', '14')))}
+    return {'current_user': user, 'is_premium': premium_active(user), 'is_owner': bool(user and user.id == OWNER_USER_ID)}
 def login_required(fn):
     @wraps(fn)
     def wrapper(*args, **kwargs):
