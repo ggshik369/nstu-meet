@@ -1,6 +1,6 @@
 {
-  "name": "InstaMeet — знакомства и общение",
-  "short_name": "InstaMeet",
+  "name": "NSTUMeet — знакомства и общение",
+  "short_name": "NSTUMeet",
   "description": "Знакомства и общение внутри университетского сообщества",
   "start_url": "/",
   "display": "standalone",
