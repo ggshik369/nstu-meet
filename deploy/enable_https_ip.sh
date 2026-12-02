@@ -8,6 +8,11 @@ if [[ "${EUID}" -ne 0 ]]; then
   exit 1
 fi
 
+# Pull the latest InstaMeet branding from the deployment branch before enabling TLS.
+if [[ -d /opt/nstu-meet/.git ]]; then
+  runuser -u nstu-meet -- git -C /opt/nstu-meet pull --ff-only origin vps-deploy
+fi
+
 IP="5.231.255.2"
 WEBROOT="/var/www/certbot"
 NGINX_SITE="/etc/nginx/sites-available/nstu-meet"
