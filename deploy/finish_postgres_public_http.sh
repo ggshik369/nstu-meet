@@ -24,7 +24,7 @@ systemctl enable --now postgresql
 
 echo "[3/6] Creating a new EMPTY PostgreSQL database..."
 DB_PASSWORD="$(openssl rand -hex 32)"
-sudo -u postgres psql -v ON_ERROR_STOP=1 -c "DO \\$\\$ BEGIN IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'nstumeet_app') THEN CREATE ROLE nstumeet_app LOGIN PASSWORD '$DB_PASSWORD'; ELSE ALTER ROLE nstumeet_app WITH LOGIN PASSWORD '$DB_PASSWORD'; END IF; END \\$\\$;"
+sudo -u postgres psql -v ON_ERROR_STOP=1 -c "DO \$\$ BEGIN IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'nstumeet_app') THEN CREATE ROLE nstumeet_app LOGIN PASSWORD '$DB_PASSWORD'; ELSE ALTER ROLE nstumeet_app WITH LOGIN PASSWORD '$DB_PASSWORD'; END IF; END \\$\\$;"
 sudo -u postgres dropdb --if-exists nstumeet
 sudo -u postgres createdb -O nstumeet_app nstumeet
 
@@ -35,7 +35,7 @@ set_env() {
   if grep -q "^\${key}=" "$ENV_FILE"; then
     sed -i "s#^\${key}=.*#\${key}=\${value}#" "$ENV_FILE"
   else
-    printf '%s=%s\\n' "$key" "$value" >> "$ENV_FILE"
+    printf '%s=%s\n' "$key" "$value" >> "$ENV_FILE"
   fi
 }
 set_env DATABASE_URL "postgresql+psycopg://nstumeet_app:$DB_PASSWORD@127.0.0.1:5432/nstumeet"
