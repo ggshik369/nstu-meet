@@ -111,7 +111,7 @@ server {
         root $WEBROOT;
         default_type text/plain;
     }
-    location / { return 301 https://\\\$host\\\$request_uri; }
+    location / { return 301 https://\$host\$request_uri; }
 }
 server {
     listen 443 ssl default_server;
