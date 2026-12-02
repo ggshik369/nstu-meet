@@ -1,0 +1,23 @@
+[Unit]
+Description=NSTU Meet Flask application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nstu-meet
+Group=nstu-meet
+WorkingDirectory=/opt/nstu-meet
+EnvironmentFile=/etc/nstu-meet.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/nstu-meet/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --timeout 120 --access-logfile - --error-logfile - app:app
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/nstu-meet
+
+[Install]
+WantedBy=multi-user.target
