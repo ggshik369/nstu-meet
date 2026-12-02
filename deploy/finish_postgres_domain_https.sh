@@ -95,7 +95,7 @@ nginx -t
 systemctl reload nginx
 
 echo "[6/7] Requesting HTTPS certificate..."
-certbot certonly --non-interactive --agree-tos --register-unsafely-without-email \\
+certbot certonly --non-interactive --agree-tos --register-unsafely-without-email \
   --webroot --webroot-path "$WEBROOT" -d "$DOMAIN"
 
 CERT_DIR="/etc/letsencrypt/live/$DOMAIN"
@@ -124,9 +124,9 @@ server {
     location / {
         proxy_pass http://127.0.0.1:8000;
         proxy_http_version 1.1;
-        proxy_set_header Host \\\$host;
-        proxy_set_header X-Real-IP \\\$remote_addr;
-        proxy_set_header X-Forwarded-For \\\$proxy_add_x_forwarded_for;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto https;
         proxy_read_timeout 120s;
     }
