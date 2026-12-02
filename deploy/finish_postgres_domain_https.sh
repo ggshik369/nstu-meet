@@ -32,7 +32,6 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y postgresql postgresql-contrib certbot nginx ca-certificates
 systemctl enable --now postgresql
-systemctl enable --now snapd.socket
 
 echo "[3/7] Creating a NEW empty PostgreSQL database..."
 DB_PASSWORD="$(openssl rand -hex 32)"
