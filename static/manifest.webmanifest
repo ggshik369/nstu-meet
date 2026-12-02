@@ -1,6 +1,6 @@
 {
-  "name": "NSTU Meet — знакомства в НГТУ",
-  "short_name": "NSTU Meet",
+  "name": "InstaMeet — знакомства и общение",
+  "short_name": "InstaMeet",
   "description": "Знакомства и общение внутри университетского сообщества",
   "start_url": "/",
   "display": "standalone",
