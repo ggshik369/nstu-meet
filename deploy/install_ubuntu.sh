@@ -15,7 +15,7 @@ APP_DIR="/opt/nstu-meet"
 DATA_DIR="/var/lib/nstu-meet"
 ENV_FILE="/etc/nstu-meet.env"
 REPO_URL="https://github.com/ggshik369/nstu-meet.git"
-BRANCH="${DEPLOY_BRANCH:-main}"
+BRANCH="${DEPLOY_BRANCH:-vps-deploy}"
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
