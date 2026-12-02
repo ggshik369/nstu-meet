@@ -30,18 +30,16 @@ fi
 echo "[2/7] Installing PostgreSQL and Certbot..."
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
-apt-get install -y postgresql postgresql-contrib snapd nginx ca-certificates
+apt-get install -y postgresql postgresql-contrib certbot nginx ca-certificates
 systemctl enable --now postgresql
 systemctl enable --now snapd.socket
 
 echo "[3/7] Creating a NEW empty PostgreSQL database..."
 DB_PASSWORD="$(openssl rand -hex 32)"
 sudo -u postgres psql -v ON_ERROR_STOP=1 -c "DO \$\$ BEGIN IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'nstumeet_app') THEN CREATE ROLE nstumeet_app LOGIN PASSWORD '$DB_PASSWORD'; ELSE ALTER ROLE nstumeet_app WITH LOGIN PASSWORD '$DB_PASSWORD'; END IF; END \$\$;"
-if ! sudo -u postgres psql -tAc "SELECT 1 FROM pg_database WHERE datname='nstumeet'" | grep -q 1; then
-  sudo -u postgres createdb -O nstumeet_app nstumeet
-else
-  sudo -u postgres psql -c "ALTER DATABASE nstumeet OWNER TO nstumeet_app"
-fi
+# This is intentionally a fresh database: no Render/SQLite data is imported.
+sudo -u postgres dropdb --if-exists nstumeet
+sudo -u postgres createdb -O nstumeet_app nstumeet
 
 touch "$ENV_FILE"
 chmod 600 "$ENV_FILE"
@@ -59,13 +57,7 @@ set_env PUBLIC_BASE_URL "https://$DOMAIN"
 set_env YANDEX_REDIRECT_URI "https://$DOMAIN/auth/yandex/callback"
 unset DB_PASSWORD
 
-echo "[4/7] Installing Certbot..."
-if ! snap list certbot >/dev/null 2>&1; then
-  snap install core
-  snap refresh core
-  snap install --classic certbot
-fi
-ln -sf /snap/bin/certbot /usr/bin/certbot
+echo "[4/7] Certbot is installed from Ubuntu packages..."
 
 echo "[5/7] Configuring Nginx for free branded hostname..."
 install -d -m 0755 "$WEBROOT/.well-known/acme-challenge"
@@ -137,7 +129,7 @@ systemctl reload nginx
 
 echo "[7/7] Restarting app and enabling certificate renewal..."
 systemctl restart nstu-meet
-systemctl enable --now snap.certbot.renew.timer 2>/dev/null || true
+systemctl enable --now certbot.timer 2>/dev/null || true
 install -d -m 0755 /etc/letsencrypt/renewal-hooks/deploy
 cat > /etc/letsencrypt/renewal-hooks/deploy/reload-nginx <<'HOOK'
 #!/bin/sh
